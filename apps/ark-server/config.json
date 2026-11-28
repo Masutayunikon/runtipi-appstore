@@ -1,0 +1,153 @@
+{
+  "$schema": "../app-info-schema.json",
+  "name": "ARK: Survival Evolved Server",
+  "id": "ark-server",
+  "available": true,
+  "exposable": false,
+  "dynamic_config": true,
+  "port": 27020,
+  "description": "Serveur dédié ARK: Survival Evolved basé sur l'image Docker de Hermsi1337 (arkmanager / ark-server-tools), avec mods Steam Workshop, sauvegardes automatiques, RCON, crossplay et notifications Discord.",
+  "tipi_version": 1,
+  "version": "latest",
+  "categories": [
+    "gaming"
+  ],
+  "short_desc": "Serveur dédié ARK: Survival Evolved en Docker.",
+  "author": "Hermsi1337",
+  "source": "https://github.com/Hermsi1337/docker-ark-server",
+  "website": "https://github.com/Hermsi1337/docker-ark-server",
+  "supported_architectures": [
+    "amd64"
+  ],
+  "created_at": 1795824000000,
+  "updated_at": 1795824000000,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Nom du serveur",
+      "hint": "Affiché dans le navigateur de serveurs",
+      "required": true,
+      "env_variable": "ARK_SESSION_NAME"
+    },
+    {
+      "type": "text",
+      "label": "Carte",
+      "hint": "TheIsland, TheCenter, ScorchedEarth_P, Ragnarok, Aberration_P, Extinction, Valguero_P, Genesis, CrystalIsles, Gen2, LostIsland, Fjordur",
+      "default": "TheIsland",
+      "required": false,
+      "env_variable": "ARK_SERVER_MAP"
+    },
+    {
+      "type": "password",
+      "label": "Mot de passe du serveur",
+      "hint": "Laisser vide pour un serveur ouvert",
+      "required": false,
+      "env_variable": "ARK_SERVER_PASSWORD"
+    },
+    {
+      "type": "password",
+      "label": "Mot de passe admin",
+      "hint": "Utilisé pour les commandes admin in-game et RCON",
+      "min": 8,
+      "max": 50,
+      "required": true,
+      "env_variable": "ARK_ADMIN_PASSWORD"
+    },
+    {
+      "type": "number",
+      "label": "Nombre max de joueurs",
+      "min": 1,
+      "max": 200,
+      "default": 20,
+      "required": false,
+      "env_variable": "ARK_MAX_PLAYERS"
+    },
+    {
+      "type": "text",
+      "label": "IDs des mods Steam Workshop",
+      "hint": "Séparés par des virgules, ex: 731604991,889745138",
+      "required": false,
+      "env_variable": "ARK_GAME_MOD_IDS"
+    },
+    {
+      "type": "text",
+      "label": "ID du mod de carte (carte moddée)",
+      "required": false,
+      "env_variable": "ARK_SERVER_MAP_MOD_ID"
+    },
+    {
+      "type": "number",
+      "label": "Port du jeu (UDP)",
+      "hint": "Par défaut: 7777. Si modifié, adapte aussi le port socket brut (= port du jeu + 1)",
+      "min": 1024,
+      "max": 65534,
+      "required": false,
+      "env_variable": "ARK_GAME_CLIENT_PORT"
+    },
+    {
+      "type": "number",
+      "label": "Port socket brut (UDP)",
+      "hint": "Doit toujours valoir port du jeu + 1. Par défaut: 7778",
+      "min": 1025,
+      "max": 65535,
+      "required": false,
+      "env_variable": "ARK_UDP_SOCKET_PORT"
+    },
+    {
+      "type": "number",
+      "label": "Port Query / liste des serveurs (UDP)",
+      "hint": "Par défaut: 27015",
+      "min": 1024,
+      "max": 65535,
+      "required": false,
+      "env_variable": "ARK_SERVER_LIST_PORT"
+    },
+    {
+      "type": "boolean",
+      "label": "Mettre à jour le serveur au démarrage",
+      "default": true,
+      "required": false,
+      "env_variable": "ARK_UPDATE_ON_START"
+    },
+    {
+      "type": "text",
+      "label": "Fréquence des sauvegardes (cron)",
+      "hint": "Ex: 0 3 * * * (tous les jours à 3h). Laisser vide pour désactiver",
+      "required": false,
+      "env_variable": "ARK_BACKUP_CRON"
+    },
+    {
+      "type": "boolean",
+      "label": "Sauvegarder à l'arrêt",
+      "required": false,
+      "env_variable": "ARK_BACKUP_ON_STOP"
+    },
+    {
+      "type": "boolean",
+      "label": "Activer le crossplay (Epic/Steam)",
+      "hint": "Nécessite de désactiver BattlEye",
+      "required": false,
+      "env_variable": "ARK_ENABLE_CROSSPLAY"
+    },
+    {
+      "type": "boolean",
+      "label": "Désactiver BattlEye",
+      "required": false,
+      "env_variable": "ARK_DISABLE_BATTLEYE"
+    },
+    {
+      "type": "text",
+      "label": "Options de lancement supplémentaires",
+      "hint": "Séparées par des espaces, ex: -ForceAllowCaveFlyers -NoTransferFromFiltering",
+      "required": false,
+      "env_variable": "ARK_EXTRA_OPTS"
+    },
+    {
+      "type": "text",
+      "label": "URL du webhook Discord",
+      "hint": "https://discord.com/api/webhooks/... (démarrage, arrêt, crash)",
+      "required": false,
+      "env_variable": "ARK_DISCORD_WEBHOOK_URL"
+    }
+  ]
+}

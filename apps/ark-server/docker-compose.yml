@@ -1,0 +1,55 @@
+services:
+  ark-server:
+    image: hermsi/ark-server:latest
+    container_name: ark-server
+    restart: unless-stopped
+    # La sauvegarde du monde prend du temps : 10s par défaut est trop court
+    stop_grace_period: 5m
+    ports:
+      - ${ARK_GAME_CLIENT_PORT:-7777}:${ARK_GAME_CLIENT_PORT:-7777}/udp
+      - ${ARK_UDP_SOCKET_PORT:-7778}:${ARK_UDP_SOCKET_PORT:-7778}/udp
+      - ${ARK_SERVER_LIST_PORT:-27015}:${ARK_SERVER_LIST_PORT:-27015}/udp
+      - 27020:27020/tcp   # RCON - à ne forwarder sur ta box que si nécessaire
+    environment:
+      TZ: ${TZ}
+      PUID: 1000
+      PGID: 1000
+      SESSION_NAME: ${ARK_SESSION_NAME}
+      SERVER_MAP: ${ARK_SERVER_MAP:-TheIsland}
+      SERVER_MAP_MOD_ID: ${ARK_SERVER_MAP_MOD_ID}
+      SERVER_PASSWORD: ${ARK_SERVER_PASSWORD}
+      ADMIN_PASSWORD: ${ARK_ADMIN_PASSWORD}
+      MAX_PLAYERS: ${ARK_MAX_PLAYERS:-20}
+      GAME_MOD_IDS: ${ARK_GAME_MOD_IDS}
+
+      # Ports identiques hôte/conteneur : ARK annonce ses ports internes à Steam
+      GAME_CLIENT_PORT: ${ARK_GAME_CLIENT_PORT:-7777}
+      UDP_SOCKET_PORT: ${ARK_UDP_SOCKET_PORT:-7778}
+      SERVER_LIST_PORT: ${ARK_SERVER_LIST_PORT:-27015}
+      RCON_PORT: 27020
+
+      # Mises à jour
+      UPDATE_ON_START: ${ARK_UPDATE_ON_START:-true}
+      PRE_UPDATE_BACKUP: true
+      WARN_ON_STOP: true
+
+      # Sauvegardes
+      BACKUP_CRON: ${ARK_BACKUP_CRON}
+      BACKUP_ON_STOP: ${ARK_BACKUP_ON_STOP:-false}
+
+      # Gameplay / lancement
+      ENABLE_CROSSPLAY: ${ARK_ENABLE_CROSSPLAY:-false}
+      DISABLE_BATTLEYE: ${ARK_DISABLE_BATTLEYE:-false}
+      ARK_EXTRA_OPTS: ${ARK_EXTRA_OPTS}
+
+      # Notifications Discord
+      DISCORD_WEBHOOK_URL: ${ARK_DISCORD_WEBHOOK_URL}
+    volumes:
+      - ${APP_DATA_DIR}/data:/app
+    x-runtipi:
+      is_main: true
+      internal_port: 27020
+
+x-runtipi:
+  schema_version: 2
+  dynamic_config: true
