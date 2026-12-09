@@ -1,19 +1,19 @@
 services:
-  # Stalwart 0.16+ tourne en UID 2000 : on donne les dossiers de données à cet utilisateur
-  stalwart-init:
-    image: busybox:1.37
-    restart: "no"
-    command: sh -c "mkdir -p /etc/stalwart /var/lib/stalwart && chown -R 2000:2000 /etc/stalwart /var/lib/stalwart"
-    volumes:
-      - ${APP_DATA_DIR}/data/stalwart-etc:/etc/stalwart
-      - ${APP_DATA_DIR}/data/stalwart-lib:/var/lib/stalwart
   stalwart:
     image: stalwartlabs/stalwart:v0.16.27
     restart: unless-stopped
     init: true
-    depends_on:
-      stalwart-init:
-        condition: service_completed_successfully
+    # Stalwart 0.16+ tourne en UID 2000 : on démarre en root le temps de donner les dossiers
+    # à cet utilisateur, puis on lance le serveur en UID 2000 (un seul conteneur pour Runtipi)
+    user: "0:0"
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        mkdir -p /etc/stalwart /var/lib/stalwart &&
+        chown -R 2000:2000 /etc/stalwart /var/lib/stalwart &&
+        exec setpriv --reuid=2000 --regid=2000 --init-groups
+        /usr/local/bin/stalwart --config /etc/stalwart/config.json
     ports:
       - ${NETWORK_INTERFACE:-0.0.0.0}:25:25/tcp
       - ${NETWORK_INTERFACE:-0.0.0.0}:143:143/tcp
