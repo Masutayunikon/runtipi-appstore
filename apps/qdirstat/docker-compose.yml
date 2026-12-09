@@ -1,0 +1,21 @@
+services:
+  qdirstat:
+    image: jlesage/qdirstat:v26.12.1
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+      # Tout le disque du serveur, en lecture seule
+      - /:/storage:ro
+    environment:
+      - TZ=${TZ}
+      # root pour pouvoir lire tous les dossiers (le montage reste en lecture seule)
+      - USER_ID=0
+      - GROUP_ID=0
+      - WEB_AUTHENTICATION=1
+      - WEB_AUTHENTICATION_USERNAME=${QDIRSTAT_USERNAME}
+      - WEB_AUTHENTICATION_PASSWORD=${QDIRSTAT_PASSWORD}
+    x-runtipi:
+      is_main: true
+      internal_port: 5800
+x-runtipi:
+  schema_version: 2

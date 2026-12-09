@@ -1,0 +1,35 @@
+{
+  "$schema": "../app-info-schema.json",
+  "name": "QDirStat",
+  "id": "qdirstat",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8640,
+  "description": "QDirStat dans le navigateur : visualise quels dossiers et fichiers prennent de la place sur le serveur (arborescence triée par taille, treemap, nettoyage). Le disque du serveur est monté en lecture seule.",
+  "tipi_version": 1,
+  "version": "26.12.1",
+  "categories": ["utilities"],
+  "short_desc": "Voir ce qui prend de la place sur le serveur.",
+  "author": "jlesage",
+  "source": "https://github.com/jlesage/docker-qdirstat",
+  "website": "https://github.com/shundhammer/qdirstat",
+  "supported_architectures": ["amd64", "arm64"],
+  "created_at": 1796821642000,
+  "updated_at": 1796821642000,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Nom d'utilisateur de l'interface web",
+      "required": true,
+      "env_variable": "QDIRSTAT_USERNAME"
+    },
+    {
+      "type": "password",
+      "label": "Mot de passe de l'interface web",
+      "min": 8,
+      "required": true,
+      "env_variable": "QDIRSTAT_PASSWORD"
+    }
+  ]
+}
