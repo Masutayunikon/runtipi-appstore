@@ -362,6 +362,13 @@ def process_apps():
 
         owner, repo = parts[0], parts[1]
 
+        # Version flottante ("latest", etc.) : rien à remplacer. Sans ce garde-fou,
+        # normalize_version renvoie "" et chaque ":" du compose est réécrit.
+        if not normalize_version(current_version):
+            if VERBOSE:
+                print(f"  ⏭  {app_name} — version flottante ({current_version}), ignoré")
+            continue
+
         tag_prefix = config.get("tag_prefix", "")
 
         latest_tag, release_url = get_latest_github_release(owner, repo, tag_prefix)

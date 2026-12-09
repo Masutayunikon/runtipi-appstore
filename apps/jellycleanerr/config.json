@@ -6,22 +6,15 @@
   "exposable": true,
   "dynamic_config": true,
   "id": "jellycleanerr",
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "1.1.1",
-  "categories": [
-    "media"
-  ],
+  "categories": ["media"],
   "description": "Gestionnaire de téléchargements pour les séries Fankai. Equivalent de Sonarr/Radarr pour la team Fan-Kai.",
   "short_desc": "Cleaner Jellyfin",
   "author": "https://github.com/erwinrietveld",
   "source": "https://github.com/erwinrietveld/jellycleanerr",
-  "form_fields": [
-
-  ],
-  "supported_architectures": [
-    "arm64",
-    "amd64"
-  ],
+  "form_fields": [],
+  "supported_architectures": ["arm64", "amd64"],
   "created_at": 1772000000000,
-  "updated_at": 1792705039106
+  "updated_at": 1796821709813
 }
