@@ -4,9 +4,9 @@
   "available": true,
   "exposable": true,
   "dynamic_config": true,
-  "tipi_version": 37,
-  "version": "0.15.5",
-  "tag_prefix": "v0.15.",
+  "tipi_version": 38,
+  "version": "0.16.27",
+  "tag_prefix": "v0.16.",
   "port": 8677,
   "id": "stalwart-mail",
   "categories": ["media", "network", "utilities"],
@@ -21,9 +21,15 @@
       "label": "Network Interface (default: 0.0.0.0)",
       "required": false,
       "env_variable": "NETWORK_INTERFACE"
+    },
+    {
+      "type": "text",
+      "label": "Recovery admin (admin:password) - optional, clear once a real admin exists",
+      "required": false,
+      "env_variable": "STALWART_RECOVERY_ADMIN"
     }
   ],
   "supported_architectures": ["arm64", "amd64"],
   "created_at": 1691943801422,
-  "updated_at": 1796822526415
+  "updated_at": 1796831891479
 }

@@ -4,7 +4,13 @@ Stalwart is a scalable, secure and robust open-source mail server software desig
 
 ### Admin Password
 
-See [Log in to the web interface](https://stalw.art/docs/install/docker#log-in-to-the-web-interface) to know how to get the admin password.
+On a fresh install, Stalwart starts in bootstrap mode and prints a temporary `admin` password in the container logs. Use it to complete the setup at `/admin`.
+
+You can also pin a temporary administrator with the **Recovery admin** field (`admin:yourpassword`). Clear it once a real administrator account exists.
+
+### Upgrading from 0.15 or older
+
+Version 0.16 changed the storage layout and the configuration format. It cannot start from 0.15 data directly: follow the [v0.16 upgrade guide](https://github.com/stalwartlabs/stalwart/blob/main/UPGRADING/v0_16.md) (export with `migrate_v016.py`, recovery mode, `stalwart-cli apply`) before updating this app. Data now lives in `data/stalwart-etc` and `data/stalwart-lib`.
 
 ### Screenshots
 

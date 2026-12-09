@@ -1,13 +1,19 @@
-version: '3.7'
 services:
-  stalwart-mail:
-    image: stalwartlabs/stalwart:v0.15.5
-    container_name: stalwart-mail
+  # Stalwart 0.16+ tourne en UID 2000 : on donne les dossiers de données à cet utilisateur
+  stalwart-init:
+    image: busybox:1.37
+    restart: "no"
+    command: sh -c "mkdir -p /etc/stalwart /var/lib/stalwart && chown -R 2000:2000 /etc/stalwart /var/lib/stalwart"
     volumes:
-      - ${APP_DATA_DIR}/data:/opt/stalwart
+      - ${APP_DATA_DIR}/data/stalwart-etc:/etc/stalwart
+      - ${APP_DATA_DIR}/data/stalwart-lib:/var/lib/stalwart
+  stalwart:
+    image: stalwartlabs/stalwart:v0.16.27
     restart: unless-stopped
-    networks:
-      - tipi_main_network
+    init: true
+    depends_on:
+      stalwart-init:
+        condition: service_completed_successfully
     ports:
       - ${NETWORK_INTERFACE:-0.0.0.0}:25:25/tcp
       - ${NETWORK_INTERFACE:-0.0.0.0}:143:143/tcp
@@ -15,25 +21,17 @@ services:
       - ${NETWORK_INTERFACE:-0.0.0.0}:587:587/tcp
       - ${NETWORK_INTERFACE:-0.0.0.0}:993:993/tcp
       - ${NETWORK_INTERFACE:-0.0.0.0}:4190:4190/tcp
-      - ${APP_PORT}:8080
-    labels:
-      traefik.enable: true
-      traefik.http.middlewares.stalwart-mail-web-redirect.redirectscheme.scheme: https
-      traefik.http.services.stalwart-mail.loadbalancer.server.port: 8080
-      traefik.http.routers.stalwart-mail-insecure.rule: Host(`${APP_DOMAIN}`)
-      traefik.http.routers.stalwart-mail-insecure.entrypoints: web
-      traefik.http.routers.stalwart-mail-insecure.service: stalwart-mail
-      traefik.http.routers.stalwart-mail-insecure.middlewares: stalwart-mail-web-redirect
-      traefik.http.routers.stalwart-mail.rule: Host(`${APP_DOMAIN}`)
-      traefik.http.routers.stalwart-mail.entrypoints: websecure
-      traefik.http.routers.stalwart-mail.service: stalwart-mail
-      traefik.http.routers.stalwart-mail.tls.certresolver: myresolver
-      traefik.http.routers.stalwart-mail-local-insecure.rule: Host(`stalwart-mail.${LOCAL_DOMAIN}`)
-      traefik.http.routers.stalwart-mail-local-insecure.entrypoints: web
-      traefik.http.routers.stalwart-mail-local-insecure.service: stalwart-mail
-      traefik.http.routers.stalwart-mail-local-insecure.middlewares: stalwart-mail-web-redirect
-      traefik.http.routers.stalwart-mail-local.rule: Host(`stalwart-mail.${LOCAL_DOMAIN}`)
-      traefik.http.routers.stalwart-mail-local.entrypoints: websecure
-      traefik.http.routers.stalwart-mail-local.service: stalwart-mail
-      traefik.http.routers.stalwart-mail-local.tls: true
-      runtipi.managed: true
+    volumes:
+      - ${APP_DATA_DIR}/data/stalwart-etc:/etc/stalwart
+      - ${APP_DATA_DIR}/data/stalwart-lib:/var/lib/stalwart
+    environment:
+      # Adresse publique de l'interface web (Traefik termine le TLS et renvoie vers le port 8080)
+      STALWART_PUBLIC_URL: ${APP_PROTOCOL:-https}://${APP_DOMAIN}
+      # Admin de secours optionnel "admin:motdepasse" (à vider une fois un vrai admin créé)
+      STALWART_RECOVERY_ADMIN: ${STALWART_RECOVERY_ADMIN:-}
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+
+x-runtipi:
+  schema_version: 2
