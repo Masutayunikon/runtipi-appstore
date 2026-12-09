@@ -11,6 +11,8 @@ services:
       # root pour pouvoir lire tous les dossiers (le montage reste en lecture seule)
       - USER_ID=0
       - GROUP_ID=0
+      # L'authentification web exige un accès HTTPS (certificat auto-signé)
+      - SECURE_CONNECTION=1
       - WEB_AUTHENTICATION=1
       - WEB_AUTHENTICATION_USERNAME=${QDIRSTAT_USERNAME}
       - WEB_AUTHENTICATION_PASSWORD=${QDIRSTAT_PASSWORD}

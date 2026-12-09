@@ -7,7 +7,7 @@
   "dynamic_config": true,
   "port": 8640,
   "description": "QDirStat dans le navigateur : visualise quels dossiers et fichiers prennent de la place sur le serveur (arborescence triée par taille, treemap, nettoyage). Le disque du serveur est monté en lecture seule.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "26.12.1",
   "categories": ["utilities"],
   "short_desc": "Voir ce qui prend de la place sur le serveur.",
@@ -16,7 +16,7 @@
   "website": "https://github.com/shundhammer/qdirstat",
   "supported_architectures": ["amd64", "arm64"],
   "created_at": 1796821642000,
-  "updated_at": 1796821642000,
+  "updated_at": 1796841357580,
   "form_fields": [
     {
       "type": "text",

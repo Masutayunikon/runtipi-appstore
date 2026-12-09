@@ -4,7 +4,7 @@ Interface web de [QDirStat](https://github.com/shundhammer/qdirstat) (image [jle
 
 ## Utilisation
 
-1. Ouvre l'app et connecte-toi avec l'identifiant choisi à l'installation.
+1. Ouvre l'app en **HTTPS** (`https://<ip-du-serveur>:<port>`) et connecte-toi avec l'identifiant choisi à l'installation. Le certificat est auto-signé : accepte l'avertissement du navigateur.
 2. Au lancement, choisis le dossier à analyser :
    - `/storage` : tout le disque du serveur
    - `/storage/<dossier runtipi>/app-data` : les données de chaque app
