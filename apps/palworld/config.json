@@ -150,5 +150,7 @@
       "required": false,
       "env_variable": "PALWORLD_DISCORD_SUPPRESS_NOTIFICATIONS"
     }
-  ]
+  ],
+  "created_at": 1784142370000,
+  "updated_at": 1796821811669
 }

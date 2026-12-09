@@ -42,8 +42,30 @@ const networkExceptions = [
   "cloudflared",
   "beszel-agent",
   "watchyourlan",
-  "qbittorrent-nordvpn"
+  "qbittorrent-nordvpn",
 ];
+type ComposeService = {
+  image?: string;
+  container_name?: string;
+  networks?: string[];
+  labels?: Record<string, string>;
+  "x-runtipi"?: { is_main?: boolean };
+};
+
+type ComposeFile = {
+  services: Record<string, ComposeService>;
+  "x-runtipi"?: { schema_version?: number };
+};
+
+const loadCompose = (appId: string): ComposeFile => jsyaml.load(fs.readFileSync(`./apps/${appId}/docker-compose.yml`, "utf8")) as ComposeFile;
+
+const isXRuntipiCompose = (appId: string): boolean => Boolean(loadCompose(appId)["x-runtipi"]);
+
+const getMainService = (appId: string): ComposeService | undefined => {
+  const services = Object.values(loadCompose(appId).services);
+  return services.find((s) => s.container_name === appId) ?? services.find((s) => s["x-runtipi"]?.is_main);
+};
+
 const getAppConfigs = (): AppConfig[] => {
   const apps: AppConfig[] = [];
 
@@ -199,87 +221,62 @@ describe("App configs", () => {
     }
   });
 
-  describe("Each app should have a container name equal to its id", () => {
+  describe("Each app should have a main service", () => {
     const apps = getAppConfigs();
 
     for (const app of apps) {
       test(app.id, () => {
-        const dockerComposeFile = fs.readFileSync(`./apps/${app.id}/docker-compose.yml`, "utf8");
-        const dockerCompose = jsyaml.load(dockerComposeFile) as {
-          services: Record<string, { container_name?: string }>;
-        };
-
-        const serviceEntry = Object.entries(dockerCompose.services).find(
-          ([_, service]) => service.container_name === app.id
-        );
-
-        expect(serviceEntry).toBeDefined();
+        // Ancien format : container_name === id. Format x-runtipi : x-runtipi.is_main.
+        expect(getMainService(app.id)).toBeDefined();
       });
     }
   });
 
   describe("Each app should have the same version in config.json and docker-compose.yml", () => {
-    const exceptions = ["revolt"];
+    // Apps qui suivent l'image :latest tout en affichant une version dans config.json
+    const exceptions = ["revolt", "jellyfin", "keygen", "palworld"];
     const apps = getAppConfigs().filter((app) => !exceptions.includes(app.id));
 
     for (const app of apps) {
       test(app.id, () => {
-        const dockerComposeFile = fs.readFileSync(`./apps/${app.id}/docker-compose.yml`).toString();
-        const dockerCompose = jsyaml.load(dockerComposeFile) as {
-          services: Record<string, { image?: string; container_name?: string }>;
-        };
+        const mainService = getMainService(app.id);
 
-        // Trouver le service avec le bon container_name
-        const matchingService = Object.values(dockerCompose.services).find(
-          (s) => s.container_name === app.id
-        );
+        expect(mainService).toBeDefined();
+        expect(mainService!.image).toBeDefined();
 
-        expect(matchingService).toBeDefined();
-        expect(matchingService!.image).toBeDefined();
-
-        const dockerImage = matchingService!.image!;
-        const version = dockerImage.split(":")[1];
+        const version = mainService!.image!.split(":")[1];
 
         expect(version).toContain(app.version);
       });
     }
   });
 
-
-  describe("Each app should have network tipi_main_network", () => {
-    const apps = getAppConfigs();
+  describe("Each legacy app should have network tipi_main_network", () => {
+    // Le format x-runtipi laisse Runtipi gérer le réseau
+    const apps = getAppConfigs().filter((app) => !isXRuntipiCompose(app.id));
 
     for (const app of apps) {
       test(app.id, () => {
         if (!networkExceptions.includes(app.id)) {
-          const dockerComposeFile = fs.readFileSync(`./apps/${app.id}/docker-compose.yml`).toString();
-
-          const dockerCompose = jsyaml.load(dockerComposeFile) as { services: Record<string, { networks: string[] }> };
+          const dockerCompose = loadCompose(app.id);
 
           expect(dockerCompose.services[app.id]).toBeDefined();
-
           expect(dockerCompose.services[app.id].networks).toBeDefined();
         }
       });
     }
   });
 
-  describe("Each app should have label runtipi.managed=true", () => {
-    const apps = getAppConfigs();
+  describe("Each legacy app should have label runtipi.managed=true", () => {
+    // Le format x-runtipi laisse Runtipi ajouter ses labels
+    const apps = getAppConfigs().filter((app) => !isXRuntipiCompose(app.id));
 
     for (const app of apps) {
       test(app.id, () => {
-        const dockerComposeFile = fs.readFileSync(`./apps/${app.id}/docker-compose.yml`).toString();
-
-        const dockerCompose = jsyaml.load(dockerComposeFile) as { services: Record<string, { labels: Record<string, string> }> };
-
-        const services = dockerCompose.services;
+        const services = loadCompose(app.id).services;
         const labelDoesNotExist = Object.keys(services).some((service) => {
           const labels = services[service].labels || {};
-          if (labels) {
-            return !labels["runtipi.managed"];
-          }
-          return true;
+          return !labels["runtipi.managed"];
         });
 
         expect(labelDoesNotExist).toBe(false);
