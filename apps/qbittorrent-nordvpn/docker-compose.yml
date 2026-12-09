@@ -28,6 +28,11 @@ services:
       - 'TZ=${TZ}'
       - 'WEBUI_PORT=${APP_PORT}'
     network_mode: 'service:gluetun'
+    # Attendre que le VPN soit connecté : sinon qBittorrent démarre sans réseau
+    # et garde en cache les échecs DNS des trackers
+    depends_on:
+      gluetun:
+        condition: service_healthy
     x-runtipi:
       is_main: true
 x-runtipi:
