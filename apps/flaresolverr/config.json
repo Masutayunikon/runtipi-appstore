@@ -7,7 +7,7 @@
   "dynamic_config": true,
   "no_gui": true,
   "id": "flaresolverr",
-  "tipi_version": 28,
+  "tipi_version": 29,
   "min_tipi_version": "3.6.0",
   "version": "v3.5.2",
   "categories": ["media", "security", "utilities"],
@@ -19,5 +19,5 @@
   "form_fields": [],
   "supported_architectures": ["arm64", "amd64"],
   "created_at": 1691943801422,
-  "updated_at": 1789568099766
+  "updated_at": 1796821608810
 }

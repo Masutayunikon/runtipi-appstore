@@ -4,9 +4,9 @@
   "port": 3001,
   "available": true,
   "exposable": true,
-  "dynamic_config": false,
+  "dynamic_config": true,
   "id": "datacenter-game-server",
-  "tipi_version": 11,
+  "tipi_version": 12,
   "version": "4.1.0",
   "tag_prefix": "datacenter-game-server-v",
   "categories": ["gaming"],
@@ -67,5 +67,5 @@
   ],
   "supported_architectures": ["arm64", "amd64"],
   "created_at": 1744326000000,
-  "updated_at": 1776629048469
+  "updated_at": 1796821608810
 }

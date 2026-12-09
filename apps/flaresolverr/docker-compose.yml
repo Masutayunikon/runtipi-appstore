@@ -1,15 +1,11 @@
 services:
   flaresolverr:
-    container_name: flaresolverr
-    image: ghcr.io/flaresolverr/flaresolverr:v3.5.2
-    restart: unless-stopped
-    ports:
-      - ${APP_PORT}:8191
+    image: 'ghcr.io/flaresolverr/flaresolverr:v3.5.2'
     environment:
-      - LOG_LEVEL=${FLARESOLVERR_LOG_LEVEL-info}
-      - TZ=${TZ}
-    networks:
-      - tipi_main_network
-    labels:
-      traefik.enable: false
-      runtipi.managed: true
+      - 'LOG_LEVEL=${FLARESOLVERR_LOG_LEVEL-info}'
+      - 'TZ=${TZ}'
+    x-runtipi:
+      internal_port: 8191
+      is_main: true
+x-runtipi:
+  schema_version: 2
