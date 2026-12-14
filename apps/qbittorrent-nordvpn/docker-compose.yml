@@ -18,6 +18,11 @@ services:
       - 'DOCKER_MODS=ghcr.io/vuetorrent/vuetorrent-lsio-mod:latest'
     cap_add:
       - 'NET_ADMIN'
+    # Laisser le temps au VPN de se connecter (serveurs morts essayés d'abord)
+    # avant d'être déclaré unhealthy, sinon qBittorrent ne démarre pas
+    healthcheck:
+      start_period: 2m
+      retries: 10
     x-runtipi:
       internal_port: 6881
   qbittorrent-nordvpn:
