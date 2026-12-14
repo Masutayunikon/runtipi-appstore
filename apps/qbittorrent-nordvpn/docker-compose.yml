@@ -12,9 +12,9 @@ services:
       - 'OPENVPN_USER=${OPENVPN_USER}'
       - 'OPENVPN_PASSWORD=${OPENVPN_PASSWORD}'
       - 'SERVER_COUNTRIES=${SERVER_COUNTRIES}'
-      # Port OpenVPN standard : sans ça, gluetun récent choisit l'UDP 53,
-      # bridé par les protections anti-DDoS (débit quasi nul)
-      - 'OPENVPN_ENDPOINT_PORT=1194'
+      # OpenVPN en TCP : en UDP, NordVPN ne répond plus que sur le port 53,
+      # que les protections anti-DDoS de l'hébergeur brident (débit quasi nul)
+      - 'OPENVPN_PROTOCOL=tcp'
       - 'DOCKER_MODS=ghcr.io/vuetorrent/vuetorrent-lsio-mod:latest'
     cap_add:
       - 'NET_ADMIN'
